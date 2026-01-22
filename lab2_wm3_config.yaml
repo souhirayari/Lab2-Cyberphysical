@@ -1,0 +1,77 @@
+world:
+  height: 12
+  width: 12
+  step_time: 0.1
+  sample_time: 0.1
+
+robot:
+  - number: 1
+    kinematics: {name: 'diff'}
+    shape: {name: 'circle', radius: 0.2}
+    state: [2, 1, 0]
+    goal: [2, 11, 0]
+    behavior:
+      name: 'rvo'
+      safe_distance: 0.5
+    color: 'g'
+    plot:
+      show_trajectory: true
+    sensors:
+      - name: 'lidar2d'
+        range_min: 0
+        range_max: 3
+        angle_range: 1.57
+        number: 200
+        noise: false
+        offset: [0, 0, 0]
+
+  - number: 1
+    kinematics: {name: 'diff'}
+    shape: {name: 'circle', radius: 0.2}
+    state: [7, 1, 0]
+    goal: [7, 11, 0]
+    behavior:
+      name: 'rvo'
+      safe_distance: 0.5
+    color: 'b'
+    plot:
+      show_trajectory: true
+    sensors:
+      # LiDAR 1 (bruit faible)
+      - name: 'lidar2d'
+        range_min: 0
+        range_max: 3
+        angle_range: 1.57
+        number: 200
+        noise: true
+        std: 0.1
+        angle_std: 0.5
+        color: 'red'
+        offset: [0, 0, 0]
+
+      # LiDAR 2 (bruit plus élevé)
+      - name: 'lidar2d'
+        range_min: 0
+        range_max: 3
+        angle_range: 1.57
+        number: 200
+        noise: true
+        std: 0.3
+        angle_std: 0.5
+        color: 'blue'
+        offset: [0, 0, 0]
+
+obstacle:
+  - number: 4
+    distribution: {name: 'manual'}
+    state:
+      - [2, 5, 1]
+      - [7, 5, 1]
+      - [2, 8, 1]
+      - [7, 8, 1]
+    shape:
+      - {name: 'rectangle', length: 1.5, width: 1.2}
+      - {name: 'rectangle', length: 1.5, width: 1.2}
+      - {name: 'circle', radius: 1}
+      - {name: 'circle', radius: 1}
+    color: 'black'

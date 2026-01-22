@@ -1,0 +1,328 @@
+obstacle:
+- id: wall_bottom
+  shape:
+    length: 15
+    name: rectangle
+    width: 0.2
+  state:
+  - 7.5
+  - 0.1
+  - 0
+- id: wall_top
+  shape:
+    length: 15
+    name: rectangle
+    width: 0.2
+  state:
+  - 7.5
+  - 14.9
+  - 0
+- id: wall_left
+  shape:
+    length: 0.2
+    name: rectangle
+    width: 15
+  state:
+  - 0.1
+  - 7.5
+  - 0
+- id: wall_right
+  shape:
+    length: 0.2
+    name: rectangle
+    width: 15
+  state:
+  - 14.9
+  - 7.5
+  - 0
+- id: table_1
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 3
+  - 3
+  - 0
+- id: table_2
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 3
+  - 7
+  - 0
+- id: table_3
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 3
+  - 11
+  - 0
+- id: table_4
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 7
+  - 3
+  - 0
+- id: table_5
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 7
+  - 7
+  - 0
+- id: table_6
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 7
+  - 11
+  - 0
+- id: table_7
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 11
+  - 3
+  - 0
+- id: table_8
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 11
+  - 7
+  - 0
+- id: table_9
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 11
+  - 11
+  - 0
+- id: table_10
+  shape:
+    name: circle
+    radius: 0.5
+  state:
+  - 5
+  - 5
+  - 0
+- id: chair_1
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 2.5
+  - 3
+  - 0
+- id: chair_2
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 3.5
+  - 3
+  - 0
+- id: chair_3
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 2.5
+  - 7
+  - 0
+- id: chair_4
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 3.5
+  - 7
+  - 0
+- id: chair_5
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 2.5
+  - 11
+  - 0
+- id: chair_6
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 3.5
+  - 11
+  - 0
+- id: chair_7
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 6.5
+  - 3
+  - 0
+- id: chair_8
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 7.5
+  - 3
+  - 0
+- id: chair_9
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 6.5
+  - 7
+  - 0
+- id: chair_10
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 7.5
+  - 7
+  - 0
+- id: chair_11
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 6.5
+  - 11
+  - 0
+- id: chair_12
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 7.5
+  - 11
+  - 0
+- id: chair_13
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 10.5
+  - 3
+  - 0
+- id: chair_14
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 11.5
+  - 3
+  - 0
+- id: chair_15
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 10.5
+  - 7
+  - 0
+- id: chair_16
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 11.5
+  - 7
+  - 0
+- id: chair_17
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 10.5
+  - 11
+  - 0
+- id: chair_18
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 11.5
+  - 11
+  - 0
+- color: orange
+  id: kitchen_wall_top
+  shape:
+    length: 2.2
+    name: rectangle
+    width: 0.2
+  state:
+  - 3
+  - 2
+  - 0
+- color: orange
+  id: kitchen_wall_right
+  shape:
+    length: 1.4
+    name: rectangle
+    width: 0.2
+  state:
+  - 4
+  - 1.2
+  - 1.57
+robot:
+  behavior:
+    max_speed: 1.5
+    name: rvo
+    safe_distance: 1.5
+  color: g
+  goal:
+  - 10.5
+  - 10.4
+  - 0
+  kinematics:
+    name: diff
+  plot:
+    show_goal: true
+    show_trajectory: true
+    trajectory_width: 2
+  sensors:
+  - angle_range: 3.14
+    color: b
+    name: lidar2d
+    noise:
+      range:
+        mean: 0.0
+        std: 0.0
+        type: gaussian
+    number: 200
+    offset:
+    - 0
+    - 0
+    - 0
+    plot:
+      show_points: true
+    range_max: 2
+    range_min: 0
+  shape:
+    name: circle
+    radius: 0.2
+  state:
+  - 1
+  - 1
+  - 0
+world:
+  collision_mode: stop
+  height: 15
+  sample_time: 0.1
+  step_time: 0.1
+  width: 15

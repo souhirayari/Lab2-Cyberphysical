@@ -1,0 +1,257 @@
+world:
+  height: 15
+  width: 15
+  step_time: 0.1
+  sample_time: 0.1
+  collision_mode: 'stop'
+
+robot:
+  kinematics:
+    name: 'diff'       # cinématique différentielle compatible RVO/ORCA
+  shape:
+    name: 'circle'
+    radius: 0.2
+  state: [1, 1, 0]     # position départ cuisine
+  goal: [10.5, 10.4, 0]      # premier objectif
+  behavior:
+    name: 'rvo'
+    safe_distance: 1.5
+    max_speed: 1.5
+  color: 'g'
+  plot:
+    show_goal: true
+    show_trajectory: true
+    trajectory_width: 2
+  sensors:
+    - name: lidar2d
+      range_min: 0
+      range_max: 2      # distance maximale en m
+      angle_range: 3.14   # 180° (ou 2*pi pour 360°)
+      number: 200         # nombre de faisceaux (à varier pour tests)
+      offset: [0, 0, 0]
+      color: b
+      plot:
+        show_points: true
+      noise:
+        range:
+          type: gaussian
+          mean: 0.0
+          std: 0.05       # bruit initial (5 cm), à varier pour tests
+
+# Obstacles statiques : murs, tables, chaises
+obstacle:
+  # 4 murs du restaurant
+  - id: 'wall_bottom'
+    shape:
+      name: 'rectangle'
+      length: 15
+      width: 0.2
+    state: [7.5, 0.1, 0]
+
+  - id: 'wall_top'
+    shape:
+      name: 'rectangle'
+      length: 15
+      width: 0.2
+    state: [7.5, 14.9, 0]
+
+  - id: 'wall_left'
+    shape:
+      name: 'rectangle'
+      length: 0.2
+      width: 15
+    state: [0.1, 7.5, 0]
+
+  - id: 'wall_right'
+    shape:
+      name: 'rectangle'
+      length: 0.2
+      width: 15
+    state: [14.9, 7.5, 0]
+
+  # Tables
+  - id: 'table_1'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [3, 3, 0]
+
+  - id: 'table_2'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [3, 7, 0]
+
+  - id: 'table_3'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [3, 11, 0]
+
+  - id: 'table_4'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [7, 3, 0]
+
+  - id: 'table_5'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [7, 7, 0]
+
+  - id: 'table_6'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [7, 11, 0]
+
+  - id: 'table_7'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [11, 3, 0]
+
+  - id: 'table_8'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [11, 7, 0]
+
+  - id: 'table_9'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [11, 11, 0]
+
+  - id: 'table_10'
+    shape:
+      name: 'circle'
+      radius: 0.5
+    state: [5, 5, 0]
+
+  # Chaises (2 minimum autour de chaque table)
+  - id: 'chair_1'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [2.5, 3, 0]
+
+  - id: 'chair_2'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [3.5, 3, 0]
+
+  - id: 'chair_3'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [2.5, 7, 0]
+
+  - id: 'chair_4'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [3.5, 7, 0]
+
+  - id: 'chair_5'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [2.5, 11, 0]
+
+  - id: 'chair_6'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [3.5, 11, 0]
+
+  - id: 'chair_7'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [6.5, 3, 0]
+
+  - id: 'chair_8'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [7.5, 3, 0]
+
+  - id: 'chair_9'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [6.5, 7, 0]
+
+  - id: 'chair_10'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [7.5, 7, 0]
+
+  - id: 'chair_11'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [6.5, 11, 0]
+
+  - id: 'chair_12'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [7.5, 11, 0]
+
+  - id: 'chair_13'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [10.5, 3, 0]
+
+  - id: 'chair_14'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [11.5, 3, 0]
+
+  - id: 'chair_15'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [10.5, 7, 0]
+
+  - id: 'chair_16'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [11.5, 7, 0]
+
+  - id: 'chair_17'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [10.5, 11, 0]
+
+  - id: 'chair_18'
+    shape:
+      name: 'circle'
+      radius: 0.2
+    state: [11.5, 11, 0]
+
+# ---- Cuisine (coin en L, sortie par le haut) ----
+  - id: kitchen_wall_top
+    shape:
+      name: rectangle
+      length: 2.2
+      width: 0.2
+    state: [3, 2, 0]
+    color: 'orange'
+
+  - id: kitchen_wall_right
+    shape:
+      name: rectangle
+      length: 1.4
+      width: 0.2
+    state: [4, 1.2, 1.57]
+    color: 'orange'

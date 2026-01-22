@@ -1,0 +1,52 @@
+world:
+  height: 10
+  width: 10
+  step_time: 0.1
+  sample_time: 0.1
+
+robot:
+  kinematics:
+    name: diff
+
+  shape:
+    name: circle
+    radius: 0.2
+
+  state: [1, 1, 0]
+  goal: [9, 9, 0]
+
+  behavior:
+    name: rvo
+    safe_distance: 0.5
+
+  color: r
+
+  sensors:
+    - name: lidar2d
+      range_min: 0
+      range_max: 3
+      angle_range: 1.57
+      number: 200
+      offset: [0, 0, 0]
+      color: r
+
+      noise:
+        range:
+          type: gaussian
+          mean: 0.0
+          std: 0
+
+  plot:
+    show_trajectory: true
+
+obstacle:
+  - shape:
+      name: circle
+      radius: 0.8
+    state: [5, 5, 0]
+
+  - shape:
+      name: rectangle
+      length: 3
+      width: 1
+    state: [5.5, 7.5, -0.57]
